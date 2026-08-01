@@ -1,0 +1,42 @@
+MPLINK 5.09, LINKER
+Linker Map File - Created Wed Aug 19 16:41:12 2020
+
+                                 Section Info
+                  Section       Type    Address   Location Size(Bytes)
+                ---------  ---------  ---------  ---------  ---------
+                 RES_VECT       code   0x000000    program   0x000004
+                   .cinit    romdata   0x000004    program   0x000002
+                MAIN_PROG       code   0x000006    program   0x000022
+                VARIAVEIS      udata   0x000000       data   0x000003
+
+
+
+                              Program Memory Usage 
+                               Start         End      
+                           ---------   ---------      
+                            0x000000    0x000027      
+            40 out of 33048 program addresses used, program memory utilization is 0%
+
+
+
+                              Symbols - Sorted by Name
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                    START   0x000006    program     static C:\Users\user\Desktop\TrabMicros1\Exercicio_03.X\Exercicio_03.asm
+          _MAIN_PROG_001E   0x000024    program     static C:\Users\user\Desktop\TrabMicros1\Exercicio_03.X\Exercicio_03.asm
+                        A   0x000000       data     static C:\Users\user\Desktop\TrabMicros1\Exercicio_03.X\Exercicio_03.asm
+                        B   0x000001       data     static C:\Users\user\Desktop\TrabMicros1\Exercicio_03.X\Exercicio_03.asm
+                        C   0x000002       data     static C:\Users\user\Desktop\TrabMicros1\Exercicio_03.X\Exercicio_03.asm
+
+
+
+                              Symbols - Sorted by Address
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                    START   0x000006    program     static C:\Users\user\Desktop\TrabMicros1\Exercicio_03.X\Exercicio_03.asm
+          _MAIN_PROG_001E   0x000024    program     static C:\Users\user\Desktop\TrabMicros1\Exercicio_03.X\Exercicio_03.asm
+                        A   0x000000       data     static C:\Users\user\Desktop\TrabMicros1\Exercicio_03.X\Exercicio_03.asm
+                        B   0x000001       data     static C:\Users\user\Desktop\TrabMicros1\Exercicio_03.X\Exercicio_03.asm
+                        C   0x000002       data     static C:\Users\user\Desktop\TrabMicros1\Exercicio_03.X\Exercicio_03.asm
+
+

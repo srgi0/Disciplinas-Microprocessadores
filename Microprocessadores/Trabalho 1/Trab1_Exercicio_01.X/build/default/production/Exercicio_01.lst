@@ -1,0 +1,64 @@
+MPASM 5.86                  EXERCICIO_01.ASM   8-19-2020  15:51:44         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00001 VARIAVEIS UDATA_ACS 0            ; Adiciona, a partir do endereço 0 da memória, 
+                      00002 ;uma variável de 8 bits A, logo na próxima  posição de memória,
+                      00003 ; uma variável de 8 bits a e assim sucessivamente até a variável c.
+Warning[207]: Found label after column 1. (A)
+000000                00004   A RES 1                           ;  AAAA AAAA  aaaa aaaa
+Warning[207]: Found label after column 1. (a)
+000001                00005   a RES 1                           ; +
+Warning[207]: Found label after column 1. (B)
+000002                00006   B RES 1                           ;  BBBB BBBB  bbbb bbbb
+Warning[207]: Found label after column 1. (b)
+000003                00007   b RES 1                           ; ---------------------
+Warning[207]: Found label after column 1. (C)
+000004                00008   C RES 1                           ;  CCCC CCCC  cccc cccc
+Warning[207]: Found label after column 1. (c)
+000005                00009   c RES 1
+                      00010 
+                      00011 RES_VECT  CODE    0x0000            ; processor reset vector
+000000 EF?? F???      00012     GOTO    START                   ; Leva o PC para o START (linha 9).
+                      00013 
+                      00014 MAIN_PROG CODE                      ; let linker place main program
+                      00015 
+000000                00016 START
+000000 50??           00017     MOVF a,w    ; Copia o valor da variável 'a' para o registrador (W).
+000002 24??           00018     ADDWF b,w   ; Soma o valor da variável 'b' com o valor do registrador (W) e 
+                      00019 ;coloca o resultado no registrador (W).
+000004 6E??           00020     MOVWF c     ; Copia o valor do registrador 'W' para a variável 'c'.
+                      00021     
+000006 50??           00022     MOVF A,w    ; Copia o valor da variável 'A' para o registrador (W).
+000008 24??           00023     ADDWF B,w   ; Soma o valor da variável 'B' com o valor do registrador (W) e 
+                      00024 ;coloca o resultado no registrador (W).
+00000A 6E??           00025     MOVWF C     ; Copia o valor do registrador 'W' para a variável 'C'.
+                      00026     
+00000C EF?? F???      00027     GOTO $                          ; loop forever
+                      00028  
+                      00029 ; Os valores das variáveis A, a, B e b (entradas) ficam de acordo com os
+                      00030 ;parâmetros da especificação da finalidade do código.    
+                      00031     END
+MPASM 5.86                  EXERCICIO_01.ASM   8-19-2020  15:51:44         PAGE  2
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+A                                 00000000
+B                                 00000002
+C                                 00000004
+START                             00000000
+_MAIN_PROG_000C                   0000000C
+__18F4550                         00000001
+a                                 00000001
+b                                 00000003
+c                                 00000005
+
+Errors   :     0
+Warnings :     6 reported,     0 suppressed
+Messages :     0 reported,     0 suppressed
+
+

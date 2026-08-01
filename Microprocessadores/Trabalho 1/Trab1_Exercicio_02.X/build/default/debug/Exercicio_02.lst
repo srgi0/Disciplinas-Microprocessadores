@@ -1,0 +1,72 @@
+MPASM 5.86                  EXERCICIO_02.ASM   8-19-2020  16:10:13         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00001 VARIAVEIS UDATA_ACS 0       ; Adiciona, a partir do endereço 0 da memória, uma
+                      00002 ;variável 'a' de 8bits e uma 'contagem' também de 8bits após o endereço de 'a'.
+Warning[207]: Found label after column 1. (a)
+000000                00003   a RES 1
+Warning[207]: Found label after column 1. (contagem)
+000001                00004   contagem RES 1            ; Variável para a contagem dos bits de valor 1 da
+                      00005 ;variável 'a'.
+                      00006 RES_VECT  CODE    0x0000    ; Processor reset vector.
+000000 EF?? F???      00007     GOTO    START           ; Leva o PC para o START (linha 10).
+                      00008 MAIN_PROG CODE              ; Let linker place main program.
+000000                00009 START
+000000 B0??           00010     BTFSC a,0               ; Testa o bit 0 da variável 'a' e pula o próximo 
+                      00011 ;comando caso o mesmo seja 0.
+000002 2A??           00012     incf contagem,f         ; Incrementa em 1 o valor presente na variável 
+                      00013 ;'contagem' e coloca esse valor na própria variável.
+000004 B2??           00014     BTFSC a,1               ; Testa o bit 1 da variável 'a' e pula o próximo
+                      00015 ;comando caso o mesmo seja 0.
+000006 2A??           00016     incf contagem,f         ; Incrementa em 1 o valor presente na variável
+                      00017 ;'contagem' e coloca esse valor na própria variável.
+000008 B4??           00018     BTFSC a,2               ; Testa o bit 2 da variável 'a' e pula o próximo
+                      00019 ;comando caso o mesmo seja 0.
+00000A 2A??           00020     incf contagem,f         ; Incrementa em 1 o valor presente na variável
+                      00021 ;'contagem' e coloca esse valor na própria variável.
+00000C B6??           00022     BTFSC a,3               ; Testa o bit 3 da variável 'a' e pula o próximo
+                      00023 ;comando caso o mesmo seja 0.
+00000E 2A??           00024     incf contagem,f         ; Incrementa em 1 o valor presente na variável
+                      00025 ;'contagem' e coloca esse valor na própria variável.
+000010 B8??           00026     BTFSC a,4               ; Testa o bit 4 da variável 'a' e pula o próximo
+                      00027 ;comando caso o mesmo seja 0.
+000012 2A??           00028     incf contagem,f         ; Incrementa em 1 o valor presente na variável
+                      00029 ;'contagem' e coloca esse valor na própria variável.
+000014 BA??           00030     BTFSC a,5               ; Testa o bit 5 da variável 'a' e pula o próximo 
+                      00031 ;comando caso o mesmo seja 0.
+000016 2A??           00032     incf contagem,f         ; Incrementa em 1 o valor presente na variável
+                      00033 ;'contagem' e coloca esse valor na própria variável.
+000018 BC??           00034     BTFSC a,6               ; Testa o bit 6 da variável 'a' e pula o próximo
+                      00035 ;comando caso o mesmo seja 0.
+00001A 2A??           00036     incf contagem,f         ; Incrementa em 1 o valor presente na variável
+                      00037 ;'contagem' e coloca esse valor na própria variável.
+00001C BE??           00038     BTFSC a,7               ; Testa o bit 7 da variável 'a' e pula o próximo
+                      00039 ;comando caso o mesmo seja 0.
+00001E 2A??           00040     incf contagem,f         ; Incrementa em 1 o valor presente na variável
+                      00041 ;'contagem' e coloca esse valor na própria variável.
+000020 EF?? F???      00042     GOTO $                  ; Loop infinito.
+                      00043 ; Os valor da variável a (entrada) fica de acordo com os parâmetros da
+                      00044 ;especificação da finalidade do código.
+                      00045     END
+MPASM 5.86                  EXERCICIO_02.ASM   8-19-2020  16:10:13         PAGE  2
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+START                             00000000
+_MAIN_PROG_0020                   00000020
+__18F4550                         00000001
+__DEBUG                           
+__MPLAB_DEBUGGER_SIMULATOR        1
+a                                 00000000
+contagem                          00000001
+
+Errors   :     0
+Warnings :     2 reported,     0 suppressed
+Messages :     0 reported,     0 suppressed
+
+

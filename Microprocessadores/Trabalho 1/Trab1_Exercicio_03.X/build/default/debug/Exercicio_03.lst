@@ -1,0 +1,72 @@
+MPASM 5.86                  EXERCICIO_03.ASM   8-19-2020  16:41:11         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00001 VARIAVEIS UDATA_ACS 0               ; Anota, a partir do endereço 0 da memória,
+                      00002 ;uma variável 'A' de 8bits, uma 'B' de 8bits após o endereço de 'A' e uma 'C' de
+                      00003 ;8bits após o endereço de 'B'.
+Warning[207]: Found label after column 1. (A)
+000000                00004     A RES 1
+Warning[207]: Found label after column 1. (B)
+000001                00005     B RES 1                         ;   0  0  0  0  A7 A6 A5 A4 (B)
+Warning[207]: Found label after column 1. (C)
+000002                00006     C RES 1                         ; +
+                      00007                                     ;   0  0  0  0  A3 A2 A1 A0 (A)
+                      00008                                     ;  ------------------------
+                      00009                                     ;  C7 C6 C5 C4  C3 C2 C1 C0
+                      00010                                     
+                      00011 RES_VECT  CODE    0x0000            ; processor reset vector
+000000 EF?? F???      00012     GOTO    START                   ; go to beginning of program
+                      00013 MAIN_PROG CODE                      ; let linker place main program
+000000                00014 START
+                      00015 ; Considerando que sempre a variável C vai começar o programa valendo 0.
+000000 BE??           00016     BTFSC A,7           ; Testa se o bit 7 da variável A é 0, caso sim, pula a
+                      00017 ;próxima instrução.
+000002 86??           00018     BSF B,3             ; Seta o bit 3 da variável B para 1.
+000004 BC??           00019     BTFSC A,6           ; Testa se o bit 6 da variável A é 0, caso sim, pula a 
+                      00020 ;próxima instrução.
+000006 84??           00021     BSF B,2             ; Seta o bit 2 da variável B para 1.
+000008 BA??           00022     BTFSC A,5           ; Testa se o bit 5 da variável A é 0, caso sim, pula a
+                      00023 ;próxima instrução.
+00000A 82??           00024     BSF B,1             ; Seta o bit 1 da variável B para 1.
+00000C B8??           00025     BTFSC A,4           ; Testa se o bit 4 da variável A é 0, caso sim, pula a
+                      00026 ;próxima instrução.
+00000E 80??           00027     BSF B,0             ; Seta o bit 0 da variável B para 1.
+                      00028     
+000010 9E??           00029     BCF A,7             ; Seta o bit 7 da variável A para 0.
+000012 9C??           00030     BCF A,6             ; Seta o bit 6 da variável A para 0.
+000014 9A??           00031     BCF A,5             ; Seta o bit 5 da variável A para 0.
+000016 98??           00032     BCF A,4             ; Seta o bit 4 da variável A para 0.
+                      00033 
+000018 50??           00034     MOVF A,W    ; Copia o valor presente na variável 'A' para o registrador W.
+00001A 24??           00035     ADDWF B,W   ; Soma o valor presente na variável 'B' com o valor presente no
+                      00036 ;registrador W e coloca o resultado no registrador W.
+00001C 6E??           00037     MOVWF C     ; Copia o valor presente no registrador W para a variável 'C'.
+                      00038  
+00001E EF?? F???      00039     GOTO $                          ; loop forever
+                      00040 ; Os valores das variáveis A e B (entradas) ficam de acordo com os parâmetros da
+                      00041 ;especificação da finalidade do código.
+Warning[205]: Found directive in column 1. (END)
+                      00042 END
+MPASM 5.86                  EXERCICIO_03.ASM   8-19-2020  16:41:11         PAGE  2
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+A                                 00000000
+B                                 00000001
+C                                 00000002
+START                             00000000
+_MAIN_PROG_001E                   0000001E
+__18F4550                         00000001
+__DEBUG                           
+__MPLAB_DEBUGGER_SIMULATOR        1
+
+Errors   :     0
+Warnings :     4 reported,     0 suppressed
+Messages :     0 reported,     0 suppressed
+
+
